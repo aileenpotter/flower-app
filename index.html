@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flower — timeline</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <div class="iphone">
+        <div class="iphone-bezel">
+          <div class="iphone-screen">
+            <!-- Splash: full screen; flower PNGs grow in sequence -->
+            <section id="screen-splash" class="screen screen--splash">
+              <div class="splash-full" aria-hidden="true">
+                <img class="splash-flower splash-flower--1" src="./assets/flower-1.png" alt="" decoding="async" />
+                <img class="splash-flower splash-flower--2" src="./assets/flower-2.png" alt="" decoding="async" />
+                <img class="splash-flower splash-flower--3" src="./assets/flower-3.png" alt="" decoding="async" />
+                <div class="splash-title" id="splash-title" aria-hidden="true"></div>
+              </div>
+            </section>
+
+            <!-- Home: stepping stones -->
+            <section id="screen-home" class="screen" hidden>
+              <header class="app-header">
+                <div class="search-pill" role="search">
+                  <svg class="search-pill__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M20 20l-3-3" stroke-linecap="round" />
+                  </svg>
+                  <span class="search-pill__placeholder">Search</span>
+                  <svg class="search-pill__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3z" />
+                    <path d="M19 10v1a7 7 0 0 1-14 0v-1" />
+                    <path d="M12 19v3" />
+                  </svg>
+                </div>
+                <nav class="nav-icons" aria-label="Quick actions">
+                  <button type="button" class="nav-icons__btn" id="open-walks-calendar" aria-label="Open walk calendar">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <rect x="3" y="5" width="18" height="16" rx="2" />
+                      <path d="M16 3v4M8 3v4M3 11h18" stroke-linecap="round" />
+                    </svg>
+                  </button>
+                  <button type="button" class="nav-icons__btn" id="open-garden-screen" aria-label="Bookmarks">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <path d="M6 4h12v16l-6-4-6 4V4z" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <button type="button" class="nav-icons__btn" id="open-camera-screen" aria-label="Open camera">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <path d="M4 8h3l2-2h6l2 2h3v10H4V8z" stroke-linejoin="round" />
+                      <circle cx="12" cy="13" r="3.5" />
+                    </svg>
+                  </button>
+                </nav>
+              </header>
+
+              <div class="grass-area">
+                <div class="stones-path">
+                  <button type="button" class="stone stone--l stone--clickable" id="open-day-2026-04-15" aria-label="Open 04/15/26">
+                    <img class="stone__img" src="./assets/stone.png" alt="" decoding="async" />
+                    <span class="stone__label">04/15/26</span>
+                  </button>
+                  <button type="button" class="stone stone--r stone--clickable" id="open-day-2026-04-14" aria-label="Open 04/14/26">
+                    <img class="stone__img" src="./assets/stone.png" alt="" decoding="async" />
+                    <span class="stone__label">04/14/26</span>
+                  </button>
+                  <div class="stone stone--l">
+                    <img class="stone__img" src="./assets/stone.png" alt="" decoding="async" />
+                    <span class="stone__label">04/13/26</span>
+                  </div>
+                  <div class="stone stone--r">
+                    <img class="stone__img" src="./assets/stone.png" alt="" decoding="async" />
+                    <span class="stone__label">04/12/26</span>
+                  </div>
+                  <div class="stone stone--l">
+                    <img class="stone__img" src="./assets/stone.png" alt="" decoding="async" />
+                    <span class="stone__label">04/11/26</span>
+                  </div>
+                  <div class="stone stone--r stone--peek" aria-hidden="true">
+                    <img class="stone__img stone__img--peek" src="./assets/stone.png" alt="" decoding="async" />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Day detail -->
+            <section id="screen-day" class="screen" hidden>
+              <header class="app-header app-header--walks">
+                <div class="search-pill" role="search">
+                  <svg class="search-pill__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M20 20l-3-3" stroke-linecap="round" />
+                  </svg>
+                  <span class="search-pill__placeholder">Search</span>
+                  <svg class="search-pill__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3z" />
+                    <path d="M19 10v1a7 7 0 0 1-14 0v-1" />
+                    <path d="M12 19v3" />
+                  </svg>
+                </div>
+                <nav class="walks-nav" aria-label="Day detail">
+                  <button type="button" class="walks-nav__back" id="close-day-screen" aria-label="Back to timeline">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <div class="walks-nav__center" aria-hidden="true">
+                    <svg class="walks-nav__cal-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <rect x="3" y="5" width="18" height="16" rx="2" />
+                      <path d="M16 3v4M8 3v4M3 11h18" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <span class="walks-nav__spacer" aria-hidden="true"></span>
+                </nav>
+              </header>
+
+              <div class="grass-area grass-area--day">
+                <div class="day-content">
+                  <div class="day-date" id="day-date">04/15/26</div>
+                  <div class="day-bouquet" id="day-bouquet" aria-hidden="true">
+                    <img class="day-bouquet__img" id="day-bouquet-img" src="./assets/bouquet1.png" alt="" decoding="async" />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Walks calendar -->
+            <section id="screen-walks" class="screen" hidden>
+              <header class="app-header app-header--walks">
+                <div class="search-pill" role="search">
+                  <svg class="search-pill__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M20 20l-3-3" stroke-linecap="round" />
+                  </svg>
+                  <span class="search-pill__placeholder">Search</span>
+                  <svg class="search-pill__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3z" />
+                    <path d="M19 10v1a7 7 0 0 1-14 0v-1" />
+                    <path d="M12 19v3" />
+                  </svg>
+                </div>
+                <nav class="walks-nav" aria-label="Walk calendar">
+                  <button type="button" class="walks-nav__back" id="close-walks-calendar" aria-label="Back to timeline">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <div class="walks-nav__center" aria-hidden="true">
+                    <svg class="walks-nav__cal-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <rect x="3" y="5" width="18" height="16" rx="2" />
+                      <path d="M16 3v4M8 3v4M3 11h18" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <span class="walks-nav__spacer" aria-hidden="true"></span>
+                </nav>
+              </header>
+
+              <div class="grass-area grass-area--walks">
+                <div class="walks-scroll">
+                  <h1 class="walks-title">track your walks!</h1>
+                  <div class="cal-card">
+                    <div class="cal-card__toolbar">
+                      <button type="button" class="cal-card__chev" id="cal-prev" aria-label="Previous month">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                          <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                      </button>
+                      <div class="cal-card__selects">
+                        <label class="cal-select-wrap">
+                          <span class="visually-hidden">Month</span>
+                          <select id="cal-month" class="cal-select cal-select--native" aria-label="Month"></select>
+                        </label>
+                        <label class="cal-select-wrap">
+                          <span class="visually-hidden">Year</span>
+                          <select id="cal-year" class="cal-select cal-select--native" aria-label="Year"></select>
+                        </label>
+                      </div>
+                      <button type="button" class="cal-card__chev" id="cal-next" aria-label="Next month">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                          <path d="M9 18l6-6-6-6" />
+                        </svg>
+                      </button>
+                    </div>
+                    <div
+                      class="cal-grid"
+                      id="walk-calendar-grid"
+                      role="grid"
+                      aria-label="Walk calendar"
+                    ></div>
+                    <p class="cal-feedback" id="walk-feedback" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="miles-modal" id="miles-modal" hidden>
+                <div class="miles-modal__backdrop" id="miles-modal-backdrop" aria-hidden="true"></div>
+                <div class="miles-modal__sheet" role="dialog" aria-modal="true" aria-labelledby="miles-modal-title">
+                  <div class="miles-modal__header">
+                    <div class="miles-modal__title" id="miles-modal-title">How many miles?</div>
+                    <button type="button" class="miles-modal__close" id="miles-cancel" aria-label="Close">✕</button>
+                  </div>
+                  <div class="miles-modal__body">
+                    <div class="miles-list" id="miles-list" role="listbox" aria-label="Miles walked"></div>
+                  </div>
+                  <div class="miles-modal__footer">
+                    <button type="button" class="miles-btn miles-btn--ghost" id="miles-remove">Remove</button>
+                    <button type="button" class="miles-btn miles-btn--primary" id="miles-save">Save</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Camera -->
+            <section id="screen-camera" class="screen" hidden>
+              <header class="app-header app-header--camera">
+                <div class="search-pill search-pill--camera" role="search">
+                  <svg class="search-pill__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M20 20l-3-3" stroke-linecap="round" />
+                  </svg>
+                  <span class="search-pill__placeholder">Search</span>
+                  <svg class="search-pill__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3z" />
+                    <path d="M19 10v1a7 7 0 0 1-14 0v-1" />
+                    <path d="M12 19v3" />
+                  </svg>
+                </div>
+                <nav class="camera-nav" aria-label="Camera">
+                  <button type="button" class="camera-nav__back" id="close-camera-screen" aria-label="Back to timeline">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <button type="button" class="camera-nav__center" id="open-discover-screen" aria-label="Discover more">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="M20 20l-3-3" stroke-linecap="round" />
+                    </svg>
+                  </button>
+                  <button type="button" class="camera-nav__gallery" id="open-gallery" aria-label="Open gallery">
+                    gallery
+                  </button>
+                </nav>
+              </header>
+
+              <div class="grass-area grass-area--camera">
+                <div class="camera-stage">
+                  <div class="camera-stage__feed" aria-hidden="true">
+                    <img
+                      id="camera-preview"
+                      class="camera-stage__preview"
+                      src="./assets/magnolia-view.png"
+                      alt=""
+                      decoding="async"
+                    />
+                    <div id="camera-flash" class="camera-flash" aria-hidden="true"></div>
+                  </div>
+                  <img
+                    class="camera-stage__frame"
+                    src="./assets/camera-2.png"
+                    alt=""
+                    decoding="async"
+                  />
+                </div>
+              </div>
+
+              <footer class="camera-footer">
+                <button type="button" class="camera-shutter" id="camera-shutter" aria-label="Take photo"></button>
+              </footer>
+
+              <div class="shot-modal" id="shot-modal" hidden>
+                <div class="shot-modal__backdrop" id="shot-backdrop" aria-hidden="true"></div>
+                <div class="shot-modal__sheet" role="dialog" aria-modal="true" aria-labelledby="shot-title">
+                  <div class="shot-modal__title" id="shot-title">Save this photo?</div>
+                  <div class="shot-modal__actions">
+                    <button type="button" class="shot-btn shot-btn--ghost" id="shot-delete">delete</button>
+                    <button type="button" class="shot-btn shot-btn--primary" id="shot-add">add to gallery</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Gallery -->
+            <section id="screen-gallery" class="screen" hidden>
+              <header class="app-header app-header--camera">
+                <div class="search-pill search-pill--camera" role="search">
+                  <svg class="search-pill__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M20 20l-3-3" stroke-linecap="round" />
+                  </svg>
+                  <span class="search-pill__placeholder">Search</span>
+                  <svg class="search-pill__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3z" />
+                    <path d="M19 10v1a7 7 0 0 1-14 0v-1" />
+                    <path d="M12 19v3" />
+                  </svg>
+                </div>
+                <nav class="camera-nav" aria-label="Gallery">
+                  <button type="button" class="camera-nav__back" id="close-gallery" aria-label="Back to camera">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <div class="camera-nav__center camera-nav__center--static" aria-hidden="true">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M6 4h12v16l-6-4-6 4V4z" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <span class="camera-nav__spacer" aria-hidden="true"></span>
+                </nav>
+              </header>
+
+              <div class="grass-area grass-area--gallery">
+                <div class="gallery-scroll" aria-label="Gallery photos">
+                  <div class="gallery-grid">
+                    <img class="gallery-img" src="./assets/flower-camera-4.png" alt="" decoding="async" />
+                    <img class="gallery-img" src="./assets/magnolia-view.png" alt="" decoding="async" />
+                    <img class="gallery-img" src="./assets/flower-camera-1.png" alt="" decoding="async" />
+                    <img class="gallery-img" src="./assets/flower-camera-3.png" alt="" decoding="async" />
+                    <img class="gallery-img" src="./assets/flower-camera-2.png" alt="" decoding="async" />
+                    <img class="gallery-img" src="./assets/flowers1.png" alt="" decoding="async" />
+                    <img class="gallery-img" src="./assets/flowers2.png" alt="" decoding="async" />
+                    <img class="gallery-img" src="./assets/flowers3.png" alt="" decoding="async" />
+                    <img class="gallery-img" src="./assets/flowers4.png" alt="" decoding="async" />
+                    <img class="gallery-img" src="./assets/flowers5.png" alt="" decoding="async" />
+                    <img class="gallery-img" src="./assets/flowers6.png" alt="" decoding="async" />
+                    <img class="gallery-img" src="./assets/flowers7.png" alt="" decoding="async" />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Discover -->
+            <section id="screen-discover" class="screen" hidden>
+              <header class="app-header app-header--camera">
+                <div class="search-pill search-pill--camera" role="search">
+                  <svg class="search-pill__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M20 20l-3-3" stroke-linecap="round" />
+                  </svg>
+                  <span class="search-pill__placeholder">Search</span>
+                  <svg class="search-pill__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3z" />
+                    <path d="M19 10v1a7 7 0 0 1-14 0v-1" />
+                    <path d="M12 19v3" />
+                  </svg>
+                </div>
+                <nav class="camera-nav" aria-label="Discover">
+                  <button type="button" class="camera-nav__back" id="close-discover-screen" aria-label="Back to camera">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <div class="camera-nav__center camera-nav__center--static" aria-hidden="true">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="M20 20l-3-3" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <span class="camera-nav__spacer" aria-hidden="true"></span>
+                </nav>
+              </header>
+
+              <div class="grass-area grass-area--discover">
+                <div class="discover-content">
+                  <h1 class="discover-title">
+                    discover more about<br />
+                    your virtual garden!
+                  </h1>
+
+                  <a class="discover-link" href="https://worldfloraonline.org/" target="_blank" rel="noopener noreferrer">
+                    worldfloraonline.org
+                  </a>
+
+                  <div class="discover-bouquet" aria-hidden="true">
+                    <img class="discover-flower discover-flower--1" src="./assets/flower-1.png" alt="" decoding="async" />
+                    <img class="discover-flower discover-flower--2" src="./assets/flower-2.png" alt="" decoding="async" />
+                    <img class="discover-flower discover-flower--3" src="./assets/flower-3.png" alt="" decoding="async" />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Garden / Bookmarks -->
+            <section id="screen-garden" class="screen" hidden>
+              <header class="app-header app-header--camera">
+                <div class="search-pill search-pill--camera" role="search">
+                  <svg class="search-pill__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M20 20l-3-3" stroke-linecap="round" />
+                  </svg>
+                  <span class="search-pill__placeholder">Search</span>
+                  <svg class="search-pill__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3z" />
+                    <path d="M19 10v1a7 7 0 0 1-14 0v-1" />
+                    <path d="M12 19v3" />
+                  </svg>
+                </div>
+                <nav class="camera-nav" aria-label="Garden">
+                  <button type="button" class="camera-nav__back" id="close-garden-screen" aria-label="Back to timeline">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <div class="garden-nav__title" aria-label="Arrange mode">arrange!</div>
+                  <button type="button" class="camera-nav__gallery" id="open-gallery-from-garden" aria-label="Open gallery">
+                    gallery
+                  </button>
+                </nav>
+              </header>
+
+              <div class="grass-area grass-area--garden">
+                <div id="garden-stage" class="garden-stage" aria-label="Flower garden canvas">
+                  <div class="garden-item" data-rot="0" style="left: 14%; top: 16%; width: 170px;">
+                    <img class="garden-flower" src="./assets/flower-1.png" alt="" decoding="async" draggable="false" />
+                    <button class="garden-handle garden-handle--rotate" type="button" aria-label="Rotate"></button>
+                    <button class="garden-handle garden-handle--nw" type="button" aria-label="Resize"></button>
+                    <button class="garden-handle garden-handle--ne" type="button" aria-label="Resize"></button>
+                    <button class="garden-handle garden-handle--sw" type="button" aria-label="Resize"></button>
+                    <button class="garden-handle garden-handle--se" type="button" aria-label="Resize"></button>
+                  </div>
+
+                  <div class="garden-item" data-rot="0" style="left: 56%; top: 18%; width: 160px;">
+                    <img class="garden-flower" src="./assets/flower-2.png" alt="" decoding="async" draggable="false" />
+                    <button class="garden-handle garden-handle--rotate" type="button" aria-label="Rotate"></button>
+                    <button class="garden-handle garden-handle--nw" type="button" aria-label="Resize"></button>
+                    <button class="garden-handle garden-handle--ne" type="button" aria-label="Resize"></button>
+                    <button class="garden-handle garden-handle--sw" type="button" aria-label="Resize"></button>
+                    <button class="garden-handle garden-handle--se" type="button" aria-label="Resize"></button>
+                  </div>
+
+                  <div class="garden-item" data-rot="0" style="left: 24%; top: 42%; width: 175px;">
+                    <img class="garden-flower" src="./assets/flower-3.png" alt="" decoding="async" draggable="false" />
+                    <button class="garden-handle garden-handle--rotate" type="button" aria-label="Rotate"></button>
+                    <button class="garden-handle garden-handle--nw" type="button" aria-label="Resize"></button>
+                    <button class="garden-handle garden-handle--ne" type="button" aria-label="Resize"></button>
+                    <button class="garden-handle garden-handle--sw" type="button" aria-label="Resize"></button>
+                    <button class="garden-handle garden-handle--se" type="button" aria-label="Resize"></button>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="garden-footer" aria-label="Garden tools">
+                <button type="button" class="garden-save" id="garden-save" aria-label="Save bouquet">
+                  save bouquet
+                </button>
+                <button type="button" class="garden-trash" id="garden-trash" aria-label="Trash selected flower">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6h18" />
+                    <path d="M8 6V4h8v2" />
+                    <path d="M6 6l1 16h10l1-16" />
+                    <path d="M10 11v6M14 11v6" />
+                  </svg>
+                </button>
+              </footer>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
