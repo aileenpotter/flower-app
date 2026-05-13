@@ -1,43 +1,146 @@
-/* Page: centered device on white */
+/* Mobile / real phone: full-screen app (default) */
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  background: #fff;
+  min-height: 100%;
+  min-height: 100dvh;
+  display: block;
+  background: #fff9d7;
   font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 main {
-  padding: 24px 16px;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  min-height: 100dvh;
 }
 
-/* iPhone shell (~9 : 19.5) */
+/* App shell — full bleed on device; framed preview on desktop */
 .iphone {
-  width: min(390px, 92vw);
-  aspect-ratio: 9 / 19.5;
-  max-height: min(92vh, 844px);
-  background: linear-gradient(145deg, #2a2a2a 0%, #0f0f0f 50%, #1c1c1c 100%);
-  border-radius: 46px;
-  padding: 11px;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
-    0 32px 64px rgba(0, 0, 0, 0.22),
-    0 12px 24px rgba(0, 0, 0, 0.12);
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 100dvh;
+  max-height: none;
+  aspect-ratio: auto;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .iphone-bezel {
   height: 100%;
-  border-radius: 38px;
+  min-height: 100dvh;
+  border-radius: 0;
   overflow: hidden;
-  background: #000;
+  background: transparent;
 }
 
 .iphone-screen {
   position: relative;
   height: 100%;
-  border-radius: 38px;
+  min-height: 100dvh;
+  border-radius: 0;
   overflow: hidden;
+}
+
+html.native-device,
+html.native-device body {
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html.native-device body {
+  position: fixed;
+  inset: 0;
+}
+
+html.native-device main,
+html.native-device .iphone,
+html.native-device .iphone-bezel,
+html.native-device .iphone-screen {
+  height: 100%;
+  min-height: 100dvh;
+}
+
+html.native-device .app-header {
+  padding-top: calc(12px + env(safe-area-inset-top, 0px));
+  padding-left: calc(14px + env(safe-area-inset-left, 0px));
+  padding-right: calc(14px + env(safe-area-inset-right, 0px));
+}
+
+html.native-device .app-header--camera {
+  padding-top: calc(12px + env(safe-area-inset-top, 0px));
+}
+
+html.native-device .camera-footer,
+html.native-device .garden-footer {
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+html.native-device .miles-modal__sheet,
+html.native-device .shot-modal__sheet {
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  left: calc(12px + env(safe-area-inset-left, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
+}
+
+/* Desktop preview: centered iPhone frame on white */
+@media (min-width: 768px) {
+  html:not(.native-device) body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    background: #fff;
+    position: static;
+    overflow: auto;
+    overscroll-behavior: auto;
+  }
+
+  html:not(.native-device) main {
+    padding: 24px 16px;
+    width: auto;
+    min-height: auto;
+    height: auto;
+  }
+
+  html:not(.native-device) .iphone {
+    width: min(390px, 92vw);
+    aspect-ratio: 9 / 19.5;
+    max-height: min(92vh, 844px);
+    height: auto;
+    min-height: 0;
+    background: linear-gradient(145deg, #2a2a2a 0%, #0f0f0f 50%, #1c1c1c 100%);
+    border-radius: 46px;
+    padding: 11px;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+      0 32px 64px rgba(0, 0, 0, 0.22),
+      0 12px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  html:not(.native-device) .iphone-bezel {
+    height: 100%;
+    min-height: 0;
+    border-radius: 38px;
+    background: #000;
+  }
+
+  html:not(.native-device) .iphone-screen {
+    height: 100%;
+    min-height: 0;
+    border-radius: 38px;
+  }
 }
 
 /* Stacked app screens */
@@ -1329,71 +1432,5 @@ main {
 
   .walks-title {
     margin-bottom: 10px;
-  }
-}
-
-/* Real phone: full-screen app, no device frame */
-@media (max-width: 540px), ((hover: none) and (pointer: coarse) and (max-width: 932px)) {
-  html {
-    height: 100%;
-    -webkit-text-size-adjust: 100%;
-  }
-
-  body {
-    display: block;
-    min-height: 100%;
-    min-height: 100dvh;
-    background: #fff9d7;
-  }
-
-  main {
-    padding: 0;
-    width: 100%;
-    min-height: 100%;
-    min-height: 100dvh;
-  }
-
-  .iphone {
-    width: 100%;
-    max-width: none;
-    height: 100%;
-    min-height: 100dvh;
-    max-height: none;
-    aspect-ratio: auto;
-    margin: 0;
-    padding: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  .iphone-bezel,
-  .iphone-screen {
-    height: 100%;
-    min-height: 100dvh;
-    border-radius: 0;
-    background: transparent;
-  }
-
-  .app-header {
-    padding-top: calc(12px + env(safe-area-inset-top, 0px));
-    padding-left: calc(14px + env(safe-area-inset-left, 0px));
-    padding-right: calc(14px + env(safe-area-inset-right, 0px));
-  }
-
-  .app-header--camera {
-    padding-top: calc(12px + env(safe-area-inset-top, 0px));
-  }
-
-  .camera-footer,
-  .garden-footer {
-    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  }
-
-  .miles-modal__sheet,
-  .shot-modal__sheet {
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    left: calc(12px + env(safe-area-inset-left, 0px));
-    right: calc(12px + env(safe-area-inset-right, 0px));
   }
 }
